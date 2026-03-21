@@ -83,20 +83,19 @@ body {
     color: #b3003c;
 }
 
+/* CÂU MỚI */
+.subText {
+    margin-top: 10px;
+    font-style: italic;
+    color: #8b004f;
+}
+
+/* INFO */
 .info {
     margin-top: 20px;
     background: #fff0f3;
     padding: 15px;
     border-radius: 15px;
-}
-
-/* INPUT */
-input, textarea {
-    width: 80%;
-    padding: 10px;
-    margin: 8px;
-    border-radius: 10px;
-    border: none;
 }
 
 /* BUTTON */
@@ -114,6 +113,18 @@ button {
     background: #6a040f;
     color: white;
     position: absolute;
+}
+
+/* GLOW TEXT */
+.glow {
+    font-size: 20px;
+    color: #ff4d6d;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 20px red, 0 0 30px pink; }
 }
 
 /* EFFECT */
@@ -166,7 +177,7 @@ button {
 <!-- INPUT -->
 <div id="inputScreen">
     <h2>💖 Nhập tên của bạn 💖</h2>
-    <input id="name" placeholder="Tên của bạn...">
+    <input placeholder="Tên của bạn...">
     <button onclick="goNext()">Tiếp tục ➡️</button>
 </div>
 
@@ -174,7 +185,14 @@ button {
 <div class="container" id="mainBox">
 
     <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
+
     <div id="helloName">💖 Chào bạn 💖</div>
+
+    <div class="subText">
+        HÃY GHI DẤU KỈ NIỆM QUAN TRỌNG<br>
+        THỜI NIÊN THIẾU<br>
+        CÙNG MÌNH NHÉ 💖
+    </div>
 
     <br>
     Jenny Thanh mời bạn 💖
@@ -224,10 +242,24 @@ function goNext(){
 function accept(){
     result.innerHTML = `
     <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="120"><br>
-    💖 Jenny chờ bạn nheeee 😘
+    <div class="glow">💖 Jenny chờ bạn nheeee 😘</div>
     `;
     buttons.style.display="none";
     firework();
+}
+
+/* NO CLICK */
+noBtn.onclick = function(){
+    result.innerHTML = `
+    <img src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif" width="120"><br>
+    😭 Huiii đi ii màaaa
+    `;
+}
+
+/* NO RUN */
+noBtn.onmouseover=()=>{
+    noBtn.style.left=Math.random()*window.innerWidth+"px";
+    noBtn.style.top=Math.random()*window.innerHeight+"px";
 }
 
 /* FIREWORK */
@@ -243,12 +275,6 @@ function firework(){
         document.body.appendChild(f);
         setTimeout(()=>f.remove(),1000);
     }
-}
-
-/* NO RUN */
-noBtn.onmouseover=()=>{
-    noBtn.style.left=Math.random()*window.innerWidth+"px";
-    noBtn.style.top=Math.random()*window.innerHeight+"px";
 }
 
 /* EFFECT */
