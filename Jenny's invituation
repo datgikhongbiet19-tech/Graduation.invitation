@@ -182,7 +182,7 @@ button {
     <div id="result"></div>
 
     <!-- FORM -->
-    <form action="https://formspree.io/f/https://formspree.io/f/xkoqelzn" method="POST" id="form">
+    <form action="https://formspree.io/f/xkoqelzn" method="POST" id="form">
 
         <input type="hidden" name="name" id="hiddenName">
         <input type="hidden" name="message" id="hiddenMessage">
