@@ -72,9 +72,16 @@ body {
     transform: translate(-50%, -50%) scale(1);
 }
 
-.title { font-size: 26px; color: #b3003c; }
+.title {
+    font-size: 26px;
+    color: #b3003c;
+}
 
-#helloName { margin-top: 10px; }
+#helloName {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #b3003c;
+}
 
 .info {
     margin-top: 20px;
@@ -160,7 +167,6 @@ button {
 <div id="inputScreen">
     <h2>💖 Nhập tên của bạn 💖</h2>
     <input id="name" placeholder="Tên của bạn...">
-    <textarea id="message" placeholder="Nhắn gì đó..."></textarea>
     <button onclick="goNext()">Tiếp tục ➡️</button>
 </div>
 
@@ -168,7 +174,7 @@ button {
 <div class="container" id="mainBox">
 
     <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
-    <div id="helloName"></div>
+    <div id="helloName">💖 Chào bạn 💖</div>
 
     <br>
     Jenny Thanh mời bạn 💖
@@ -181,17 +187,10 @@ button {
 
     <div id="result"></div>
 
-    <!-- FORM -->
-    <form action="https://formspree.io/f/xkoqelzn" method="POST" id="form">
-
-        <input type="hidden" name="name" id="hiddenName">
-        <input type="hidden" name="message" id="hiddenMessage">
-        <input type="hidden" name="response" id="hiddenResponse">
-
-        <button type="submit" class="yes" onclick="sendForm('YES')">ACCEPT 💖</button>
-        <button type="submit" class="no" id="noBtn" onclick="sendForm('NO')">NO 😤</button>
-
-    </form>
+    <div id="buttons">
+        <button class="yes" onclick="accept()">ACCEPT 💖</button>
+        <button class="no" id="noBtn">NO 😤</button>
+    </div>
 
 </div>
 
@@ -216,27 +215,19 @@ let i=setInterval(()=>{
 
 /* NEXT */
 function goNext(){
-    if(name.value===""){
-        alert("Nhập tên đi 😤");
-        return;
-    }
-    helloName.innerHTML="💖 Chào "+name.value+" 💖";
     inputScreen.style.display="none";
     mainBox.style.display="block";
     setTimeout(()=>mainBox.classList.add("show"),100);
 }
 
-/* SEND FORM */
-function sendForm(type){
-    hiddenName.value=name.value;
-    hiddenMessage.value=message.value;
-    hiddenResponse.value=type;
-
-    setTimeout(()=>{
-        result.innerHTML="💖 Jenny đã nhận được rồi nha 💖";
-        form.style.display="none";
-        firework();
-    },300);
+/* ACCEPT */
+function accept(){
+    result.innerHTML = `
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" width="120"><br>
+    💖 Jenny chờ bạn nheeee 😘
+    `;
+    buttons.style.display="none";
+    firework();
 }
 
 /* FIREWORK */
