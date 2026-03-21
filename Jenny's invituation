@@ -29,7 +29,6 @@ body {
     height: 12px;
     background: white;
     border-radius: 10px;
-    margin-top: 10px;
     overflow: hidden;
 }
 
@@ -39,509 +38,17 @@ body {
     background: #ff4d6d;
 }
 
-/* CARD */
-.container {
+/* INPUT */
+#inputScreen {
     display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
-    background: rgba(255,255,255,0.95);
-    padding: 40px;
-    border-radius: 25px;
-    box-shadow: 0 0 60px rgba(255, 0, 100, 0.5);
-    width: 90%;
-    max-width: 600px;
-    text-align: center;
-    opacity: 0;
-    transition: 1s;
-}
-
-.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-}
-
-.title {
-    font-size: 26px;
-    color: #b3003c;
-    font-weight: bold;
-}
-
-.date {
-    font-size: 16px;
-    margin-top: 5px;
-}
-
-.divider {
-    height: 2px;
-    background: #ff4d6d;
-    margin: 15px auto;
-    width: 60%;
-}
-
-.info {
-    margin-top: 20px;
-    background: #fff0f3;
-    padding: 15px;
-    border-radius: 15px;
-}
-
-/* INPUT */
-input, textarea {
-    width: 80%;
-    padding: 10px;
-    margin: 8px;
-    border-radius: 10px;
-    border: none;
-}
-
-/* BUTTON */
-button {
-    padding: 12px 25px;
-    margin: 10px;
-    border-radius: 15px;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.yes { background: #ff4d6d; color: white; }
-
-.no {
-    background: #6a040f;
-    color: white;
-    position: absolute;
-}
-
-/* HEART */
-.heart {
-    position: absolute;
-    color: #ff4d6d;
-    text-shadow: 0 0 10px pink;
-    animation: floatUp 6s linear forwards, spin 2s linear infinite;
-}
-
-@keyframes floatUp {
-    0% { transform: translateY(100vh); }
-    100% { transform: translateY(-10vh); opacity: 0; }
-}
-
-@keyframes spin {
-    100% { rotate: 360deg; }
-}
-
-/* PETAL */
-.petal {
-    position: absolute;
-    animation: fall 8s linear forwards;
-}
-
-@keyframes fall {
-    0% { transform: translateY(-10vh); }
-    100% { transform: translateY(110vh) rotate(360deg); }
-}
-
-/* FIREWORK */
-.firework {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    animation: explode 1s forwards;
-}
-
-@keyframes explode {
-    to {
-        transform: translate(var(--x), var(--y));
-        opacity: 0;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div id="loadingScreen">
-    💌 INVITATION LOADING...
-    <div class="bar"><div class="progress" id="progress"></div></div>
-</div>
-
-<div class="container" id="mainBox">
-
-    <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
-    <div class="date">📅 19/04/2026</div>
-    <div class="divider"></div>
-
-    👤 Jenny Thanh mời bạn <br><br>
-
-    <i>
-    "HÃY TRỞ THÀNH<br>
-    1 PHẦN CỦA TẤM ẢNH KỶ YẾU<br>
-    CÙNG MÌNH NHÉ 💖"
-    </i>
-
-    <div class="info">
-        ⏰ 8h00 - 9h00 <br><br>
-        📍 THPT Ngô Quyền
-    </div>
-
-    <!-- INPUT -->
-    <input id="name" placeholder="Tên của bạn..." required>
-    <textarea id="message" placeholder="Nhắn gì đó..."></textarea>
-
-    <div id="result"></div>
-
-    <div id="buttons">
-        <button class="yes" onclick="submitData('YES')">ACCEPT 💖</button>
-        <button class="no" id="noBtn">NO 😤</button>
-    </div>
-
-</div>
-
-<script>
-
-/* ⚠️ DÁN LINK GOOGLE SCRIPT */
-const scriptURL = "DÁN_LINK_GOOGLE_SCRIPT_VÀO_ĐÂY";
-
-/* LOADING */
-let width = 0;
-let interval = setInterval(()=>{
-    width++;
-    progress.style.width = width + "%";
-    if(width>=100){
-        clearInterval(interval);
-        loadingScreen.style.display="none";
-        mainBox.style.display="block";
-        setTimeout(()=>mainBox.classList.add("show"),100);
-    }
-},25);
-
-/* GỬI DATA */
-function submitData(type){
-    const name = document.getElementById("name").value;
-    const message = document.getElementById("message").value;
-
-    fetch(scriptURL,{
-        method:"POST",
-        body: JSON.stringify({
-            name:name,
-            message:message,
-            response:type
-        })
-    });
-
-    accept();
-}
-
-/* ACCEPT */
-function accept(){
-    result.innerHTML="😘 Jenny Thanh chờ bạn nheseeeee";
-    buttons.style.display="none";
-    firework();
-}
-
-/* FIREWORK */
-function firework(){
-    for(let i=0;i<60;i++){
-        const f=document.createElement("div");
-        f.className="firework";
-        f.style.left="50%";
-        f.style.top="50%";
-        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
-        f.style.setProperty('--x',(Math.random()*400-200)+'px');
-        f.style.setProperty('--y',(Math.random()*400-200)+'px');
-        document.body.appendChild(f);
-        setTimeout(()=>f.remove(),1000);
-    }
-}
-
-/* NO CHẠY */
-const noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("mouseover",()=>moveNo());
-function moveNo(){
-    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
-    noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
-}
-
-/* HEART AUTO */
-setInterval(()=>{
-    let h=document.createElement("div");
-    h.className="heart";
-    h.innerHTML="❤";
-    h.style.left=Math.random()*100+"vw";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),6000);
-},300);
-
-/* HEART FOLLOW */
-document.addEventListener("mousemove",(e)=>{
-    let h=document.createElement("div");
-    h.className="heart";
-    h.innerHTML="❤";
-    h.style.left=e.clientX+"px";
-    h.style.top=e.clientY+"px";
-    h.style.fontSize="12px";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),1000);
-});
-
-/* PETAL */
-setInterval(()=>{
-    let p=document.createElement("div");
-    p.className="petal";
-    p.innerHTML="🌸";
-    p.style.left=Math.random()*100+"vw";
-    document.body.appendChild(p);
-    setTimeout(()=>p.remove(),8000);
-},800);
-
-</script>
-
-</body>
-</html>    color: #b3003c;
-    font-weight: bold;
-}
-
-.date {
-    font-size: 16px;
-    margin-top: 5px;
-}
-
-.divider {
-    height: 2px;
-    background: #ff4d6d;
-    margin: 15px auto;
-    width: 60%;
-}
-
-.info {
-    margin-top: 20px;
-    background: #fff0f3;
-    padding: 15px;
-    border-radius: 15px;
-}
-
-/* INPUT */
-input, textarea {
-    width: 80%;
-    padding: 10px;
-    margin: 8px;
-    border-radius: 10px;
-    border: none;
-}
-
-/* BUTTON */
-button {
-    padding: 12px 25px;
-    margin: 10px;
-    border-radius: 15px;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.yes { background: #ff4d6d; color: white; }
-
-.no {
-    background: #6a040f;
-    color: white;
-    position: absolute;
-}
-
-/* HEART */
-.heart {
-    position: absolute;
-    color: #ff4d6d;
-    text-shadow: 0 0 10px pink;
-    animation: floatUp 6s linear forwards, spin 2s linear infinite;
-}
-
-@keyframes floatUp {
-    0% { transform: translateY(100vh); }
-    100% { transform: translateY(-10vh); opacity: 0; }
-}
-
-@keyframes spin {
-    100% { rotate: 360deg; }
-}
-
-/* PETAL */
-.petal {
-    position: absolute;
-    animation: fall 8s linear forwards;
-}
-
-@keyframes fall {
-    0% { transform: translateY(-10vh); }
-    100% { transform: translateY(110vh) rotate(360deg); }
-}
-
-/* FIREWORK */
-.firework {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    animation: explode 1s forwards;
-}
-
-@keyframes explode {
-    to {
-        transform: translate(var(--x), var(--y));
-        opacity: 0;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div id="loadingScreen">
-    💌 INVITATION LOADING...
-    <div class="bar"><div class="progress" id="progress"></div></div>
-</div>
-
-<div class="container" id="mainBox">
-
-    <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
-    <div class="date">📅 19/04/2026</div>
-    <div class="divider"></div>
-
-    👤 Jenny Thanh mời bạn <br><br>
-
-    <i>
-    "HÃY TRỞ THÀNH<br>
-    1 PHẦN CỦA TẤM ẢNH KỶ YẾU<br>
-    CÙNG MÌNH NHÉ 💖"
-    </i>
-
-    <div class="info">
-        ⏰ 8h00 - 9h00 <br><br>
-        📍 THPT Ngô Quyền
-    </div>
-
-    <!-- INPUT -->
-    <input id="name" placeholder="Tên của bạn..." required>
-    <textarea id="message" placeholder="Nhắn gì đó..."></textarea>
-
-    <div id="result"></div>
-
-    <div id="buttons">
-        <button class="yes" onclick="submitData('YES')">ACCEPT 💖</button>
-        <button class="no" id="noBtn">NO 😤</button>
-    </div>
-
-</div>
-
-<script>
-
-/* ⚠️ DÁN LINK GOOGLE SCRIPT */
-const scriptURL = "DÁN_LINK_GOOGLE_SCRIPT_VÀO_ĐÂY";
-
-/* LOADING */
-let width = 0;
-let interval = setInterval(()=>{
-    width++;
-    progress.style.width = width + "%";
-    if(width>=100){
-        clearInterval(interval);
-        loadingScreen.style.display="none";
-        mainBox.style.display="block";
-        setTimeout(()=>mainBox.classList.add("show"),100);
-    }
-},25);
-
-/* GỬI DATA */
-function submitData(type){
-    const name = document.getElementById("name").value;
-    const message = document.getElementById("message").value;
-
-    fetch(scriptURL,{
-        method:"POST",
-        body: JSON.stringify({
-            name:name,
-            message:message,
-            response:type
-        })
-    });
-
-    accept();
-}
-
-/* ACCEPT */
-function accept(){
-    result.innerHTML="😘 Jenny Thanh chờ bạn nheseeeee";
-    buttons.style.display="none";
-    firework();
-}
-
-/* FIREWORK */
-function firework(){
-    for(let i=0;i<60;i++){
-        const f=document.createElement("div");
-        f.className="firework";
-        f.style.left="50%";
-        f.style.top="50%";
-        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
-        f.style.setProperty('--x',(Math.random()*400-200)+'px');
-        f.style.setProperty('--y',(Math.random()*400-200)+'px');
-        document.body.appendChild(f);
-        setTimeout(()=>f.remove(),1000);
-    }
-}
-
-/* NO CHẠY */
-const noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("mouseover",()=>moveNo());
-function moveNo(){
-    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
-    noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
-}
-
-/* HEART AUTO */
-setInterval(()=>{
-    let h=document.createElement("div");
-    h.className="heart";
-    h.innerHTML="❤";
-    h.style.left=Math.random()*100+"vw";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),6000);
-},300);
-
-/* HEART FOLLOW */
-document.addEventListener("mousemove",(e)=>{
-    let h=document.createElement("div");
-    h.className="heart";
-    h.innerHTML="❤";
-    h.style.left=e.clientX+"px";
-    h.style.top=e.clientY+"px";
-    h.style.fontSize="12px";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),1000);
-});
-
-/* PETAL */
-setInterval(()=>{
-    let p=document.createElement("div");
-    p.className="petal";
-    p.innerHTML="🌸";
-    p.style.left=Math.random()*100+"vw";
-    document.body.appendChild(p);
-    setTimeout(()=>p.remove(),8000);
-},800);
-
-</script>
-
-</body>
-</html>    overflow: hidden;
-    margin-top: 15px;
-}
-
-.progress {
+    position: fixed;
+    width: 100%;
     height: 100%;
-    width: 0%;
-    background: #ff4d6d;
+    background: #fff0f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
 /* CARD */
@@ -551,16 +58,11 @@ setInterval(()=>{
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) scale(0.9);
-    
-    background: rgba(255,255,255,0.95);
+    background: white;
     padding: 40px;
     border-radius: 25px;
-    
-    box-shadow: 0 0 60px rgba(255, 0, 100, 0.5);
-    width: 90%;
-    max-width: 600px;
+    box-shadow: 0 0 60px rgba(255,0,100,0.4);
     text-align: center;
-
     opacity: 0;
     transition: 1s;
 }
@@ -570,26 +72,32 @@ setInterval(()=>{
     transform: translate(-50%, -50%) scale(1);
 }
 
-/* TEXT */
-.content {
-    line-height: 1.8;
-}
+.title { font-size: 26px; color: #b3003c; }
 
-/* INFO */
+#helloName { margin-top: 10px; }
+
 .info {
     margin-top: 20px;
-    padding: 15px;
     background: #fff0f3;
+    padding: 15px;
     border-radius: 15px;
+}
+
+/* INPUT */
+input, textarea {
+    width: 80%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
 }
 
 /* BUTTON */
 button {
     padding: 12px 25px;
-    margin: 15px;
-    border: none;
+    margin: 10px;
     border-radius: 15px;
-    font-size: 18px;
+    border: none;
     cursor: pointer;
 }
 
@@ -601,20 +109,7 @@ button {
     position: absolute;
 }
 
-/* RESULT */
-.result {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.result img {
-    width: 120px;
-}
-
-/* HEART FLOAT */
+/* EFFECT */
 .heart {
     position: absolute;
     color: #ff4d6d;
@@ -622,17 +117,20 @@ button {
 }
 
 @keyframes floatUp {
-    0% {
-        transform: translateY(100vh) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-10vh) scale(1.5);
-        opacity: 0;
-    }
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); opacity: 0; }
 }
 
-/* FIREWORK */
+.petal {
+    position: absolute;
+    animation: fall 8s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
 .firework {
     position: absolute;
     width: 5px;
@@ -654,88 +152,97 @@ button {
 
 <!-- LOADING -->
 <div id="loadingScreen">
-    <div class="loading-text">💌 INVITATION LOADING...</div>
-    <div class="bar">
-        <div class="progress" id="progress"></div>
-    </div>
+    💌 INVITATION LOADING...
+    <div class="bar"><div class="progress" id="progress"></div></div>
+</div>
+
+<!-- INPUT -->
+<div id="inputScreen">
+    <h2>💖 Nhập tên của bạn 💖</h2>
+    <input id="name" placeholder="Tên của bạn...">
+    <textarea id="message" placeholder="Nhắn gì đó..."></textarea>
+    <button onclick="goNext()">Tiếp tục ➡️</button>
 </div>
 
 <!-- MAIN -->
 <div class="container" id="mainBox">
 
-    <div class="content">
-        👤 Jenny Thanh mời bạn <br><br>
+    <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
+    <div id="helloName"></div>
 
-        <i>
-        "HÃY TRỞ THÀNH<br>
-        1 PHẦN CỦA TẤM ẢNH KỶ YẾU<br>
-        CÙNG MÌNH NHÉ 💖"
-        </i>
-    </div>
+    <br>
+    Jenny Thanh mời bạn 💖
 
     <div class="info">
-        ⏰ <b>Thời gian:</b><br>
-        8h00 - 9h00<br><br>
-
-        📍 <b>Địa điểm:</b><br>
-        THPT Ngô Quyền
+        📅 19/04/2026 <br><br>
+        ⏰ 8h00 - 9h00 <br><br>
+        📍 THPT Ngô Quyền
     </div>
 
-    <div id="result" class="result"></div>
+    <div id="result"></div>
 
-    <div id="buttons">
-        <button class="yes" onclick="accept()">ACCEPT 💖</button>
-        <button class="no" id="noBtn">NO 😤</button>
-    </div>
+    <!-- FORM -->
+    <form action="https://formspree.io/f/https://formspree.io/f/xkoqelzn" method="POST" id="form">
+
+        <input type="hidden" name="name" id="hiddenName">
+        <input type="hidden" name="message" id="hiddenMessage">
+        <input type="hidden" name="response" id="hiddenResponse">
+
+        <button type="submit" class="yes" onclick="sendForm('YES')">ACCEPT 💖</button>
+        <button type="submit" class="no" id="noBtn" onclick="sendForm('NO')">NO 😤</button>
+
+    </form>
 
 </div>
 
 <script>
 
-/* LOADING */
-let width = 0;
-let interval = setInterval(() => {
-    width++;
-    progress.style.width = width + "%";
-
-    if(width >= 100){
-        clearInterval(interval);
-        loadingScreen.style.display = "none";
-        mainBox.style.display = "block";
-        setTimeout(()=> mainBox.classList.add("show"), 100);
-    }
-}, 25);
-
-/* HEART AUTO SPAWN 💖 */
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤";
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random()*20 + 15) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(()=>heart.remove(), 6000);
+/* ALERT */
+window.onload = function(){
+    alert("💌 Jenny biết bạn đã xem rồi đó 😏");
 }
 
-setInterval(createHeart, 300);
+/* LOADING */
+let w=0;
+let i=setInterval(()=>{
+    w++;
+    progress.style.width=w+"%";
+    if(w>=100){
+        clearInterval(i);
+        loadingScreen.style.display="none";
+        inputScreen.style.display="flex";
+    }
+},25);
 
-/* ACCEPT */
-function accept(){
-    result.innerHTML=`
-    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
-    <div>😘 Jenny Thanh chờ bạn nheseeeee</div>
-    `;
-    buttons.style.display="none";
-    firework();
+/* NEXT */
+function goNext(){
+    if(name.value===""){
+        alert("Nhập tên đi 😤");
+        return;
+    }
+    helloName.innerHTML="💖 Chào "+name.value+" 💖";
+    inputScreen.style.display="none";
+    mainBox.style.display="block";
+    setTimeout(()=>mainBox.classList.add("show"),100);
+}
+
+/* SEND FORM */
+function sendForm(type){
+    hiddenName.value=name.value;
+    hiddenMessage.value=message.value;
+    hiddenResponse.value=type;
+
+    setTimeout(()=>{
+        result.innerHTML="💖 Jenny đã nhận được rồi nha 💖";
+        form.style.display="none";
+        firework();
+    },300);
 }
 
 /* FIREWORK */
 function firework(){
-    for(let i=0;i<60;i++){
-        const f=document.createElement("div");
+    for(let i=0;i<50;i++){
+        let f=document.createElement("div");
         f.className="firework";
         f.style.left="50%";
         f.style.top="50%";
@@ -747,16 +254,30 @@ function firework(){
     }
 }
 
-/* NO chạy */
-const noBtn=document.getElementById("noBtn");
-
-function moveNo(){
-    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
-    noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+/* NO RUN */
+noBtn.onmouseover=()=>{
+    noBtn.style.left=Math.random()*window.innerWidth+"px";
+    noBtn.style.top=Math.random()*window.innerHeight+"px";
 }
 
-noBtn.addEventListener("mouseover", moveNo);
-noBtn.addEventListener("click", moveNo);
+/* EFFECT */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+setInterval(()=>{
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),8000);
+},800);
 
 </script>
 
